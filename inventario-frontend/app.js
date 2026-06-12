@@ -1,5 +1,4 @@
-const API_URL = "http://localhost:3000/productos";
-
+const API_URL = "https://inventario-backend-4faz.onrender.com/productos";
 async function obtenerProductos() {
 
     const res = await fetch(API_URL);
