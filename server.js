@@ -20,28 +20,39 @@ const ProductoSchema = new mongoose.Schema({
 
 const Producto = mongoose.model("Producto", ProductoSchema);
 
-// Obtener productos
+// GET
 app.get("/productos", async (req, res) => {
     const productos = await Producto.find();
     res.json(productos);
 });
 
-// Agregar producto
+// POST
 app.post("/productos", async (req, res) => {
     const nuevoProducto = new Producto(req.body);
     await nuevoProducto.save();
     res.json(nuevoProducto);
 });
 
-// Eliminar producto
-app.delete("/productos/:id", async (req, res) => {
-    await Producto.findByIdAndDelete(req.params.id);
-    res.json({ mensaje: "Producto eliminado" });
+// PUT
+app.put("/productos/:id", async (req, res) => {
+
+    const producto =
+    await Producto.findByIdAndUpdate(
+        req.params.id,
+        req.body,
+        { new: true }
+    );
+
+    res.json(producto);
+
 });
 
-app.delete('/productos/:id', async (req, res) => {
+// DELETE
+app.delete("/productos/:id", async (req, res) => {
 
-    await Producto.findByIdAndDelete(req.params.id);
+    await Producto.findByIdAndDelete(
+        req.params.id
+    );
 
     res.json({
         mensaje: "Producto eliminado"
